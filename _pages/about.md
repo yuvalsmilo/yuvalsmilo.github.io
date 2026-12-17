@@ -122,25 +122,22 @@ redirect_from:
     .nasa-credit { display: none !important; }
     body.page2-active .colorado-bg-img { display: block !important; }
 
-    /* Card 1: text sits over the background image */
+    /* Card 1: full (unzoomed) image, text overlapping its lower part */
     .card-colorado {
-      display: flex !important;
-      align-items: center !important;
+      display: block !important;
       position: relative !important;
-      min-height: 100vh !important;
-      min-height: 100svh !important;
-      padding: 110px 0 40px 0 !important;
+      min-height: 0 !important;
+      padding: 90px 0 32px 0 !important;
       box-sizing: border-box !important;
-      overflow: hidden !important;
+      background: #000 !important;
     }
     .colorado-bg-img {
-      position: absolute !important;
-      top: 0 !important; left: 0 !important;
+      position: relative !important;
+      top: auto !important; left: auto !important;
       width: 100% !important;
-      height: 100% !important;
-      object-fit: cover !important;
+      height: auto !important;
+      object-fit: contain !important;
       display: block !important;
-      z-index: 0 !important;
     }
     .card-colorado .text-wrapper {
       display: block !important;
@@ -148,9 +145,9 @@ redirect_from:
       z-index: 1 !important;
       padding: 22px 20px !important;
       font-size: 0.95em !important;
-      margin: 0 16px !important;
-      max-width: 100% !important;
-      background: rgba(0,0,0,0.55) !important;
+      margin: -50px 14px 0 14px !important;
+      max-width: calc(100% - 28px) !important;
+      background: rgba(0,0,0,0.65) !important;
       border-radius: 6px !important;
     }
 
