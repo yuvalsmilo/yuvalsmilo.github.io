@@ -6,6 +6,9 @@ redirect_from:
   - /about/
   - /about.html
 ---
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <style>
   /* Page 1/2 scroll behaviour */
   html, body {
@@ -104,7 +107,16 @@ redirect_from:
   }
   body.page2-active .nasa-credit { display: block; }
 
-  .lead-word { font-size: 1.6em !important; font-weight: 800 !important; display: inline-block !important; }
+  /* Stylish lead-in word ("My" on page 1, "Currently" on page 2) */
+  .lead-word {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+    font-size: 2.4em !important;
+    font-weight: 700 !important;
+    font-style: italic !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+  }
 
   /* Mobile */
   @media (max-width: 768px) {
@@ -164,7 +176,7 @@ redirect_from:
 <div class="content-card card-colorado">
   <img class="colorado-bg-img" src="/images/LimonGullies_slope.png" alt="">
   <div class="text-wrapper">
-    My research fields lie at the intersection of computational geomorphology, ecohydrology, hydrometeorology and natural hazards. I integrate numerical modeling of sediment dynamics and landscape evolution, field observations/measurements and quantitative analysis of topography. I'm especially interested in implementing high resolution hydroclimate realisms and detailed description of surface properties into landscape evolution modeling to solve scientific questions across time scales.
+    <span class="lead-word">My</span> research fields lie at the intersection of computational geomorphology, ecohydrology, hydrometeorology and natural hazards. I integrate numerical modeling of sediment dynamics and landscape evolution, field observations/measurements and quantitative analysis of topography. I'm especially interested in implementing high resolution hydroclimate realisms and detailed description of surface properties into landscape evolution modeling to solve scientific questions across time scales.
   </div>
 </div>
 
