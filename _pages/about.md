@@ -122,27 +122,36 @@ redirect_from:
     .nasa-credit { display: none !important; }
     body.page2-active .colorado-bg-img { display: block !important; }
 
-    /* Card 1: full-height image section */
+    /* Card 1: text sits over the background image */
     .card-colorado {
-      display: block !important;
-      min-height: 0 !important;
-      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      position: relative !important;
+      min-height: 100vh !important;
+      min-height: 100svh !important;
+      padding: 110px 0 40px 0 !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
     }
     .colorado-bg-img {
-      position: relative !important;
-      top: auto !important; left: auto !important;
+      position: absolute !important;
+      top: 0 !important; left: 0 !important;
       width: 100% !important;
-      height: 70vw !important;
+      height: 100% !important;
+      object-fit: cover !important;
       display: block !important;
+      z-index: 0 !important;
     }
-    /* Show research-fields text on mobile */
     .card-colorado .text-wrapper {
       display: block !important;
-      padding: 24px 20px 32px 20px !important;
+      position: relative !important;
+      z-index: 1 !important;
+      padding: 22px 20px !important;
       font-size: 0.95em !important;
-      margin: 0 !important;
+      margin: 0 16px !important;
       max-width: 100% !important;
-      background: #111 !important;
+      background: rgba(0,0,0,0.55) !important;
+      border-radius: 6px !important;
     }
 
     /* Card 2: NASA image as regular background (not fixed) */
