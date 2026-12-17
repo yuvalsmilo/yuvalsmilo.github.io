@@ -180,7 +180,7 @@ redirect_from:
   background: linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)), url('/images/NASA_3.jpeg') center/cover no-repeat;
   pointer-events:none;"></div>
 
-<div class="nasa-credit">photo source: NASA</div>
+<div class="nasa-credit">image source: NASA</div>
 
 <div class="content-card card-nasa" id="typing-card" style="position:relative; z-index:1;">
   <div class="text-wrapper-nasa">
