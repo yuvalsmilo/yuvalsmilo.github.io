@@ -63,46 +63,22 @@ author_profile: false
     box-sizing: border-box;
   }
 
-  .port-s-num {
-    font-size: 2.8em;
-    font-weight: 700;
-    color: #D4763B;
-    opacity: 0.22;
-    line-height: 1;
-    margin: 0 0 6px 0;
-  }
+  .port-s-text { display:flex; flex-direction:column; justify-content:center; padding: 48px 64px !important; }
+  .port-s-tags { order:1; display:flex; flex-wrap:wrap; align-items:center; gap:0; margin:0 0 14px 0; }
+  .port-s-tags::before { content:""; width:44px; height:2px; background:#D4763B; margin-right:14px; flex-shrink:0; }
+  .port-s-tag { font-size:0.78em; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#D4763B; background:none; padding:0; border-radius:0; white-space:nowrap; }
+  .port-s-tag + .port-s-tag::before { content:"\00b7"; margin:0 10px; }
+  .port-s-title { order:2; font-size:2em; font-weight:800; color:#1a1f36; line-height:1.2; letter-spacing:-0.01em; margin:0 0 20px 0; }
+  .port-s-desc { order:3; font-size:1.1em; color:#444; line-height:1.8; margin:0; }
 
-  .port-s-title {
-    font-size: 1.15em;
-    font-weight: 500;
-    color: #1a1a1a;
-    line-height: 1.35;
-    margin: 0 0 16px 0;
-  }
+  /* Scroll progress / back-to-top */
+  .scroll-top { position:fixed; right:24px; bottom:24px; width:52px; height:52px; border:0; background:#fff; border-radius:50%; box-shadow:0 2px 10px rgba(0,0,0,0.15); cursor:pointer; z-index:9999; padding:0; opacity:0; pointer-events:none; transition:opacity .25s; }
+  .scroll-top.show { opacity:1; pointer-events:auto; }
+  .scroll-top svg { position:absolute; inset:0; transform:rotate(-90deg); }
+  .scroll-top .ring-bg { stroke:#e5e5e5; }
+  .scroll-top .ring { stroke:#D4763B; transition:stroke-dashoffset .1s linear; }
+  .scroll-top .arrow { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#D4763B; font-size:22px; font-weight:700; }
 
-  .port-s-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .port-s-tag {
-    font-size: 0.82em;
-    font-weight: 600;
-    color: #D4763B;
-    background: rgba(212,118,59,0.12);
-    border-radius: 20px;
-    padding: 4px 12px;
-    white-space: nowrap;
-  }
-
-  .port-s-desc {
-    font-size: 0.9em;
-    color: #666;
-    line-height: 1.65;
-    margin: 0;
-  }
 
   /* Mobile — stack image on top, text below */
   @media (max-width: 768px) {
@@ -125,10 +101,11 @@ author_profile: false
       object-fit: contain !important;
     }
     .port-s-text {
-      padding: 24px 20px !important;
+      padding: 28px 20px !important;
     }
-    .port-s-num  { font-size: 2em !important; }
-    .port-s-title { font-size: 1.05em !important; }
+    .port-s-title { font-size: 1.45em !important; }
+    .port-s-desc { font-size: 1em !important; }
+    .scroll-top { right:14px; bottom:14px; width:44px; height:44px; }
   }
 </style>
 
@@ -138,7 +115,6 @@ author_profile: false
     <div class="img-credit">image source: GoogleEarth</div>
   </div>
   <div class="port-s-text">
-    <p class="port-s-num">01</p>
     <p class="port-s-title">Landscape evolution of ephemeral catchments</p>
     <div class="port-s-tags">
       <span class="port-s-tag">Ecohydrology-erosion</span>
@@ -154,7 +130,6 @@ author_profile: false
     <video src="/images/c_ups_s2.mp4" autoplay loop muted playsinline></video>
   </div>
   <div class="port-s-text">
-    <p class="port-s-num">02</p>
     <p class="port-s-title">Sediment dynamics and topographic changes in lithologically heterogeneous landscapes</p>
     <div class="port-s-tags">
       <span class="port-s-tag">Grain size</span>
@@ -170,7 +145,6 @@ author_profile: false
     <img src="/images/StormDaniel_sims.png" alt="">
   </div>
   <div class="port-s-text">
-    <p class="port-s-num">03</p>
     <p class="port-s-title">Flash flood risks and hydrometeorological extremes</p>
     <div class="port-s-tags">
       <span class="port-s-tag">Flash floods</span>
@@ -186,7 +160,6 @@ author_profile: false
     <img src="/images/RamonWestBoulder.JPG" alt="">
   </div>
   <div class="port-s-text">
-    <p class="port-s-num">04</p>
     <p class="port-s-title">Cliff and hillslope surface processes under climatic variability</p>
     <div class="port-s-tags">
       <span class="port-s-tag">Cliff retreat</span>
@@ -202,7 +175,6 @@ author_profile: false
     <img src="/images/TamrurAspect.jpg" alt="">
   </div>
   <div class="port-s-text">
-    <p class="port-s-num">05</p>
     <p class="port-s-title">Micro-climate impacts on arid hillslope surface processes</p>
     <div class="port-s-tags">
       <span class="port-s-tag">Micro-climate</span>
@@ -212,3 +184,24 @@ author_profile: false
     <p class="port-s-desc">Aspect-dependent bedrock weathering, cliff retreat, and hillslope morphology in hyperarid environments.</p>
   </div>
 </div>
+
+<button class="scroll-top" id="scrollTop" aria-label="Back to top">
+  <svg width="52" height="52" viewBox="0 0 52 52" style="width:100%;height:100%">
+    <circle class="ring-bg" cx="26" cy="26" r="23" fill="none" stroke-width="3"/>
+    <circle class="ring" id="scrollRing" cx="26" cy="26" r="23" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5"/>
+  </svg>
+  <span class="arrow">&uarr;</span>
+</button>
+<script>
+(function(){
+  var b=document.getElementById('scrollTop'), r=document.getElementById('scrollRing'), C=144.5;
+  function u(){
+    var h=document.documentElement.scrollHeight-window.innerHeight, y=window.scrollY||document.documentElement.scrollTop;
+    var f=h>0?Math.min(1,Math.max(0,y/h)):0;
+    r.style.strokeDashoffset=C*(1-f);
+    b.classList.toggle('show', y>150);
+  }
+  window.addEventListener('scroll',u,{passive:true}); window.addEventListener('resize',u); u();
+  b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
